@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Narendira — Full Stack Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --bg: #0a0a0f;
+        --bg2: #111118;
+        --bg3: #1a1a24;
+        --border: rgba(255, 255, 255, 0.07);
+        --border2: rgba(255, 255, 255, 0.12);
+        --accent: #5bf5c2;
+        --accent2: #3dd6a3;
+        --text: #f0ede8;
+        --muted: #8a8799;
+        --muted2: #5a5768;
+        --card: #13131d;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Outfit", sans-serif;
+        font-weight: 300;
+        line-height: 1.7;
+        overflow-x: hidden;
+      }
+
+      /* NAV */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.2rem 4rem;
+        background: rgba(10, 10, 15, 0.85);
+        backdrop-filter: blur(16px);
+        border-bottom: 0.5px solid var(--border);
+      }
+      .nav-logo {
+        font-family: "DM Mono", monospace;
+        font-size: 13px;
+        color: var(--accent);
+        letter-spacing: 0.05em;
+      }
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+      .nav-links a {
+        font-size: 13px;
+        font-weight: 400;
+        color: var(--muted);
+        text-decoration: none;
+        letter-spacing: 0.03em;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--text);
+      }
+
+      /* HERO */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding: 8rem 4rem 4rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(var(--border) 1px, transparent 1px),
+          linear-gradient(90deg, var(--border) 1px, transparent 1px);
+        background-size: 60px 60px;
+        mask-image: radial-gradient(
+          ellipse 80% 80% at 50% 50%,
+          black 20%,
+          transparent 100%
+        );
+      }
+      .hero-glow {
+        position: absolute;
+        width: 600px;
+        height: 600px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(91, 245, 194, 0.06) 0%,
+          transparent 70%
+        );
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+      }
+      .hero-content {
+        position: relative;
+        max-width: 800px;
+      }
+      .hero-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        background: rgba(91, 245, 194, 0.07);
+        border: 0.5px solid rgba(91, 245, 194, 0.2);
+        border-radius: 20px;
+        padding: 5px 14px;
+        margin-bottom: 1.5rem;
+      }
+      .hero-tag::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+        animation: pulse 2s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.5;
+          transform: scale(0.8);
+        }
+      }
+      .hero h1 {
+        font-family: "DM Serif Display", serif;
+        font-size: clamp(3rem, 6vw, 5.5rem);
+        line-height: 1.05;
+        margin-bottom: 0.3em;
+        font-weight: 400;
+      }
+      .hero h1 em {
+        font-style: italic;
+        color: var(--accent);
+      }
+      .hero-sub {
+        font-size: 1.1rem;
+        color: var(--muted);
+        max-width: 520px;
+        margin: 1.5rem 0 2.5rem;
+        line-height: 1.6;
+        font-weight: 300;
+      }
+      .hero-cta {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--accent);
+        color: #0a0a0f;
+        font-family: "Outfit", sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        padding: 12px 24px;
+        border-radius: 8px;
+        text-decoration: none;
+        transition:
+          background 0.2s,
+          transform 0.15s;
+      }
+      .btn-primary:hover {
+        background: var(--accent2);
+        transform: translateY(-1px);
+      }
+      .btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: transparent;
+        color: var(--text);
+        font-family: "Outfit", sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        padding: 11px 24px;
+        border-radius: 8px;
+        border: 0.5px solid var(--border2);
+        text-decoration: none;
+        transition:
+          border-color 0.2s,
+          transform 0.15s;
+      }
+      .btn-ghost:hover {
+        border-color: rgba(255, 255, 255, 0.25);
+        transform: translateY(-1px);
+      }
+
+      /* STATS */
+      .stats-bar {
+        border-top: 0.5px solid var(--border);
+        border-bottom: 0.5px solid var(--border);
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        margin: 0;
+      }
+      .stat {
+        padding: 2rem 3rem;
+        border-right: 0.5px solid var(--border);
+      }
+      .stat:last-child {
+        border-right: none;
+      }
+      .stat-num {
+        font-family: "DM Serif Display", serif;
+        font-size: 2.5rem;
+        color: var(--accent);
+        line-height: 1;
+        margin-bottom: 4px;
+      }
+      .stat-label {
+        font-size: 12px;
+        color: var(--muted);
+        letter-spacing: 0.03em;
+      }
+
+      /* SECTIONS */
+      section {
+        padding: 6rem 4rem;
+      }
+      .section-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 3rem;
+      }
+      .section-num {
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        color: var(--accent);
+        letter-spacing: 0.1em;
+      }
+      .section-title {
+        font-family: "DM Serif Display", serif;
+        font-size: 2rem;
+        font-weight: 400;
+      }
+      .section-line {
+        flex: 1;
+        height: 0.5px;
+        background: var(--border);
+      }
+
+      /* SKILLS */
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1px;
+        background: var(--border);
+        border: 0.5px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .skill-group {
+        background: var(--card);
+        padding: 1.5rem;
+      }
+      .skill-group-label {
+        font-family: "DM Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        margin-bottom: 12px;
+        text-transform: uppercase;
+      }
+      .skill-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .skill-tag {
+        font-size: 12px;
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.04);
+        border: 0.5px solid var(--border);
+        border-radius: 4px;
+        padding: 3px 8px;
+      }
+
+      /* PROJECTS */
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+      }
+      .project-card {
+        background: var(--card);
+        border: 0.5px solid var(--border);
+        border-radius: 12px;
+        padding: 1.75rem;
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+        position: relative;
+        overflow: hidden;
+      }
+      .project-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--accent),
+          transparent
+        );
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .project-card:hover {
+        border-color: var(--border2);
+        transform: translateY(-3px);
+      }
+      .project-card:hover::before {
+        opacity: 1;
+      }
+      .project-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: rgba(91, 245, 194, 0.08);
+        border: 0.5px solid rgba(91, 245, 194, 0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1rem;
+        font-size: 18px;
+      }
+      .project-title {
+        font-family: "DM Serif Display", serif;
+        font-size: 1.2rem;
+        font-weight: 400;
+        margin-bottom: 0.6rem;
+      }
+      .project-desc {
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.6;
+        margin-bottom: 1.2rem;
+      }
+      .project-metrics {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 1.2rem;
+      }
+      .metric {
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        color: var(--accent);
+        background: rgba(91, 245, 194, 0.07);
+        border: 0.5px solid rgba(91, 245, 194, 0.15);
+        border-radius: 4px;
+        padding: 3px 8px;
+      }
+      .project-tech {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .tech-tag {
+        font-size: 11px;
+        color: var(--muted2);
+        background: rgba(255, 255, 255, 0.03);
+        border: 0.5px solid var(--border);
+        border-radius: 4px;
+        padding: 2px 7px;
+      }
+
+      /* EXPERIENCE */
+      .exp-card {
+        background: var(--card);
+        border: 0.5px solid var(--border);
+        border-radius: 12px;
+        padding: 2rem;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 1rem;
+        align-items: start;
+        margin-bottom: 1rem;
+      }
+      .exp-company {
+        font-size: 13px;
+        color: var(--accent);
+        font-family: "DM Mono", monospace;
+        letter-spacing: 0.05em;
+        margin-bottom: 4px;
+      }
+      .exp-role {
+        font-family: "DM Serif Display", serif;
+        font-size: 1.3rem;
+        font-weight: 400;
+        margin-bottom: 0.8rem;
+      }
+      .exp-points {
+        list-style: none;
+      }
+      .exp-points li {
+        font-size: 13px;
+        color: var(--muted);
+        padding: 5px 0;
+        padding-left: 1.2rem;
+        position: relative;
+        line-height: 1.5;
+      }
+      .exp-points li::before {
+        content: "→";
+        position: absolute;
+        left: 0;
+        color: var(--accent);
+        font-size: 12px;
+      }
+      .exp-date {
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        color: var(--muted2);
+        letter-spacing: 0.05em;
+        white-space: nowrap;
+      }
+
+      /* CONTACT */
+      .contact-section {
+        background: var(--bg2);
+        border-top: 0.5px solid var(--border);
+        text-align: center;
+        padding: 6rem 4rem;
+      }
+      .contact-title {
+        font-family: "DM Serif Display", serif;
+        font-size: clamp(2rem, 4vw, 3.5rem);
+        font-weight: 400;
+        margin-bottom: 1rem;
+        line-height: 1.1;
+      }
+      .contact-title em {
+        font-style: italic;
+        color: var(--accent);
+      }
+      .contact-sub {
+        font-size: 15px;
+        color: var(--muted);
+        max-width: 400px;
+        margin: 0 auto 2.5rem;
+      }
+      .contact-links {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      /* FOOTER */
+      footer {
+        border-top: 0.5px solid var(--border);
+        padding: 1.5rem 4rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      footer p {
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        color: var(--muted2);
+        letter-spacing: 0.05em;
+      }
+
+      @media (max-width: 768px) {
+        nav {
+          padding: 1rem 1.5rem;
+        }
+        .nav-links {
+          display: none;
+        }
+        .hero {
+          padding: 7rem 1.5rem 3rem;
+        }
+        .stats-bar {
+          grid-template-columns: 1fr 1fr;
+        }
+        .stat {
+          padding: 1.5rem;
+          border-right: none;
+          border-bottom: 0.5px solid var(--border);
+        }
+        section {
+          padding: 4rem 1.5rem;
+        }
+        .contact-section,
+        footer {
+          padding: 4rem 1.5rem;
+        }
+        .exp-card {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <span class="nav-logo">NT.</span>
+      <ul class="nav-links">
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-grid"></div>
+      <div class="hero-glow"></div>
+      <div class="hero-content">
+        <div class="hero-tag">Available for freelance contracts</div>
+        <h1>Narendira<br /><em>Thiruchitrambalam</em></h1>
+        <p class="hero-sub">
+          Full Stack Engineer specializing in React dashboards, REST APIs, and
+          enterprise-grade web applications. 3+ years shipping at scale.
+        </p>
+        <div class="hero-cta">
+          <a class="btn-primary" href="mailto:naren3361@gmail.com">↗ Hire me</a>
+          <a class="btn-ghost" href="#projects">View Projects</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <div class="stats-bar">
+      <div class="stat">
+        <div class="stat-num">35%</div>
+        <div class="stat-label">Page load reduction via migration</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">20+</div>
+        <div class="stat-label">Reusable UI components shipped</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">40%</div>
+        <div class="stat-label">Fewer API calls via state optimization</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">6</div>
+        <div class="stat-label">Engineers led on enterprise module</div>
+      </div>
+    </div>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2 class="section-title">Core Skills</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <div class="skill-group-label">Frontend</div>
+          <div class="skill-tags">
+            <span class="skill-tag">React.js</span>
+            <span class="skill-tag">Angular</span>
+            <span class="skill-tag">TypeScript</span>
+            <span class="skill-tag">JavaScript ES6+</span>
+            <span class="skill-tag">HTML5 / CSS3</span>
+            <span class="skill-tag">SCSS</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Backend</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">Spring Boot</span>
+            <span class="skill-tag">REST APIs</span>
+            <span class="skill-tag">Microservices</span>
+            <span class="skill-tag">MongoDB</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">UI & State</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Tailwind CSS</span>
+            <span class="skill-tag">Material UI</span>
+            <span class="skill-tag">Shadcn/UI</span>
+            <span class="skill-tag">Redux</span>
+            <span class="skill-tag">Zustand</span>
+            <span class="skill-tag">React Query</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Tools & Infra</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Docker</span>
+            <span class="skill-tag">Jenkins</span>
+            <span class="skill-tag">Git / GitLab</span>
+            <span class="skill-tag">Jest</span>
+            <span class="skill-tag">Cypress</span>
+            <span class="skill-tag">Storybook</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section
+      id="projects"
+      style="
+        background: var(--bg2);
+        border-top: 0.5px solid var(--border);
+        border-bottom: 0.5px solid var(--border);
+      "
+    >
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2 class="section-title">Projects</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-icon">⬡</div>
+          <div class="project-title">Micro-Frontend Analytics Dashboard</div>
+          <p class="project-desc">
+            Scalable enterprise analytics platform built with Angular and React
+            micro-frontends. Integrated with Spring Boot and MongoDB for
+            real-time data pipelines suited for financial services.
+          </p>
+          <div class="project-metrics">
+            <span class="metric">↓ 40% release cycles</span>
+            <span class="metric">Independent deployments</span>
+          </div>
+          <div class="project-tech">
+            <span class="tech-tag">Angular</span>
+            <span class="tech-tag">React</span>
+            <span class="tech-tag">Spring Boot</span>
+            <span class="tech-tag">MongoDB</span>
+            <span class="tech-tag">Micro-frontends</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-icon">◈</div>
+          <div class="project-title">Workflow Visualization Platform</div>
+          <p class="project-desc">
+            Interactive network workflow tool for visualizing complex
+            infrastructure topologies. Optimized state management and caching to
+            handle large node graphs smoothly.
+          </p>
+          <div class="project-metrics">
+            <span class="metric">↑ 30% render performance</span>
+            <span class="metric">Large-scale graphs</span>
+          </div>
+          <div class="project-tech">
+            <span class="tech-tag">React</span>
+            <span class="tech-tag">React Flow</span>
+            <span class="tech-tag">Spring Boot</span>
+            <span class="tech-tag">Zustand</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-icon">▣</div>
+          <div class="project-title">Reusable UI Component Library</div>
+          <p class="project-desc">
+            Designed and published a shared design system used across multiple
+            product teams. Covered complex data display components, form
+            elements, and charts with full Storybook documentation.
+          </p>
+          <div class="project-metrics">
+            <span class="metric">↓ 30% dev effort</span>
+            <span class="metric">Multi-team adoption</span>
+          </div>
+          <div class="project-tech">
+            <span class="tech-tag">React</span>
+            <span class="tech-tag">TypeScript</span>
+            <span class="tech-tag">Storybook</span>
+            <span class="tech-tag">Tailwind CSS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2 class="section-title">Experience</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="exp-card">
+        <div>
+          <div class="exp-company">GIGAMON</div>
+          <div class="exp-role">Software Engineer — Full Stack Developer</div>
+          <ul class="exp-points">
+            <li>
+              Built enterprise product features end-to-end using React, Angular,
+              Java, and Spring Boot
+            </li>
+            <li>
+              Migrated legacy AngularJS app to React — 35% faster page loads
+            </li>
+            <li>
+              Shipped 20+ reusable TypeScript components — 30% reduction in dev
+              effort
+            </li>
+            <li>
+              Designed and optimized REST APIs with Spring Boot + MongoDB — 25%
+              better response times
+            </li>
+            <li>
+              Reduced unnecessary API calls by 40% via React Query + Zustand
+              state architecture
+            </li>
+            <li>
+              Led a team of 6 engineers to deliver an enterprise module on
+              deadline
+            </li>
+          </ul>
+        </div>
+        <div class="exp-date">2023 – Present</div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <div class="contact-section" id="contact">
+      <h2 class="contact-title">Let's build<br />something <em>great</em></h2>
+      <p class="contact-sub">
+        I'm available for part-time contracts — dashboards, APIs, full-stack
+        features. Response within 24 hrs.
+      </p>
+      <div class="contact-links">
+        <a class="btn-primary" href="mailto:naren3361@gmail.com"
+          >↗ naren3361@gmail.com</a
+        >
+        <a
+          class="btn-ghost"
+          href="https://linkedin.com/in/naren3361"
+          target="_blank"
+          >LinkedIn</a
+        >
+      </div>
+    </div>
+
+    <footer>
+      <p>© 2025 Narendira Thiruchitrambalam</p>
+      <p>Chennai, India · Available globally</p>
+    </footer>
+  </body>
+</html>
